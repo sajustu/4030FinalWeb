@@ -8,3 +8,19 @@ h2 { font-size: 1.1rem; margin: 0 0 8px; }
 #track-list { font-size: 0.85rem; max-height: 160px; overflow-y: auto; padding-left: 18px; }
 #tooltip { position: absolute; display: none; pointer-events: none; background: #fff;
   border: 1px solid #888; border-radius: 4px; padding: 6px 8px; font-size: 12px; line-height: 1.4; }
+
+#barchart svg {
+  width: 100%;
+  max-width:760px;
+  height:auto;
+}
+#barchart text {
+  font-size: 11px;
+  fill: #444;
+}
+#bar-section {
+  margin-bottom: 30px;
+}
+#barchart rect {
+  cursor: pointer;
+}
