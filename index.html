@@ -12,20 +12,22 @@
     <h2>Average Displacement by Cell Line</h2>
     <div id="barchart"></div>
   </section>
-  <section id="scatter-section">
-    <h2>Find unusual tracks</h2>
-    <label>Displacement threshold:
-      <input id="threshold" type="range" min="50" max="500" value="217.89" step="0.01">
-      <span id="threshold-value">218</span> px
-    </label>
-    <div id="scatterplot"></div>
-    <p class="note">Grey hexagons: unflagged tracks (darker = more tracks). Red dots: flagged tracks. Click a hexagon to list its tracks.</p>
-    <ul id="track-list"></ul>
-  </section>
-  <section id="heatmap-section">
-    <h2>Median track displacement by sequence and duration</h2>
-    <div id="heatmap"></div>
-  </section>
+  <div id="comparison-row">
+    <section id="scatter-section">
+      <h2>Find unusual tracks</h2>
+      <label>Displacement threshold:
+        <input id="threshold" type="range" min="50" max="500" value="217.89" step="0.01">
+        <span id="threshold-value">218</span> px
+      </label>
+      <div id="scatterplot"></div>
+      <p class="note">Grey hexagons: unflagged tracks (darker = more tracks). Red dots: flagged tracks. Click a hexagon to list its tracks.</p>
+      <ul id="track-list"></ul>
+    </section>
+    <section id="heatmap-section">
+      <h2>Median track displacement by sequence and duration</h2>
+      <div id="heatmap"></div>
+    </section>
+  </div>
   <div id="tooltip"></div>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-hexbin@0.2.2/build/d3-hexbin.min.js"></script>

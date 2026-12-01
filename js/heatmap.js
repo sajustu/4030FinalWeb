@@ -1,9 +1,15 @@
 const HEATMAP_LINES = ["U87", "MCF10A", "HEK293T", "MDA-MB-231"];
+const HEATMAP_LINE_COLORS = {
+  U87: "#59b2ad",
+  MCF10A: "#ff8900",
+  HEK293T: "#3d78a0",
+  "MDA-MB-231": "#f34450"
+};
 const HEATMAP_INTERVAL_HOURS = 6;
-const HEATMAP_ROW_HEIGHT = 20;
-const HEATMAP_BIN_WIDTH = 37;
-const HEATMAP_BIN_STEP = 38;
-const HEATMAP_PLOT_X = 230;
+const HEATMAP_ROW_HEIGHT = 16;
+const HEATMAP_BIN_WIDTH = 26;
+const HEATMAP_BIN_STEP = 27;
+const HEATMAP_PLOT_X = 190;
 
 let heatmapSelection = null;
 let heatmapData = null;
@@ -43,11 +49,12 @@ function renderHeatmap(data) {
 
   const summaries = rows.flatMap(row => Array.from(row.buckets.values()));
   const maxValue = d3.max(summaries, d => d.median) || 1;
-  const color = d3.scaleSequential(d3.interpolateOranges).domain([0, maxValue]);
-  const width = 1120;
+  const intensity = d3.scaleLinear().domain([0, maxValue]).range([0, 1]).clamp(true);
+  const cellColor = (cellLine, value) => d3.interpolateRgb("#fff", HEATMAP_LINE_COLORS[cellLine] || "#777")(intensity(value));
+  const width = 780;
   const height = y + 24;
-  const plotWidth = binCount * HEATMAP_BIN_STEP - 1;
-  const legendX = HEATMAP_PLOT_X + plotWidth + 24;
+  const plotWidth = binCount * HEATMAP_BIN_STEP - (HEATMAP_BIN_STEP - HEATMAP_BIN_WIDTH);
+  const legendX = HEATMAP_PLOT_X + plotWidth + 12;
   const legendWidth = Math.max(100, width - legendX - 18);
   const svg = d3.select("#heatmap").html("").append("svg")
     .attr("viewBox", [0, 0, width, height])
@@ -87,29 +94,48 @@ function renderHeatmap(data) {
   });
 
   const gradient = svg.append("defs").append("linearGradient")
-    .attr("id", "heatmap-color-scale")
+    .attr("id", "heatmap-value-scale")
     .attr("x1", "0%")
     .attr("x2", "100%");
-  gradient.append("stop").attr("offset", "0%").attr("stop-color", color(0));
-  gradient.append("stop").attr("offset", "100%").attr("stop-color", color(maxValue));
+  gradient.append("stop").attr("offset", "0%").attr("stop-color", "#fff");
+  gradient.append("stop").attr("offset", "100%").attr("stop-color", "#444");
 
   svg.append("text")
     .attr("class", "heatmap-header")
     .attr("x", legendX)
     .attr("y", 39)
-    .text("Median max displacement (px)");
+    .text("Cell line");
+  HEATMAP_LINES.forEach((cellLine, index) => {
+    const legendY = 51 + index * 15;
+    svg.append("rect")
+      .attr("x", legendX)
+      .attr("y", legendY - 8)
+      .attr("width", 9)
+      .attr("height", 9)
+      .attr("fill", HEATMAP_LINE_COLORS[cellLine]);
+    svg.append("text")
+      .attr("class", "heatmap-legend-label")
+      .attr("x", legendX + 13)
+      .attr("y", legendY)
+      .text(cellLine);
+  });
+  svg.append("text")
+    .attr("class", "heatmap-header")
+    .attr("x", legendX)
+    .attr("y", 122)
+    .text("Value shade (px)");
   svg.append("rect")
     .attr("x", legendX)
-    .attr("y", 45)
+    .attr("y", 129)
     .attr("width", legendWidth)
-    .attr("height", 10)
-    .attr("fill", "url(#heatmap-color-scale)");
-  svg.append("text").attr("x", legendX).attr("y", 68).text("0");
+    .attr("height", 8)
+    .attr("fill", "url(#heatmap-value-scale)");
+  svg.append("text").attr("x", legendX).attr("y", 149).text("Low");
   svg.append("text")
     .attr("x", legendX + legendWidth)
-    .attr("y", 68)
+    .attr("y", 149)
     .attr("text-anchor", "end")
-    .text(d3.format(".1f")(maxValue));
+    .text("High");
 
   rows.forEach((row, rowIndex) => {
     const opacity = !heatmapSelection || heatmapSelection === row.cellLine ? 1 : 0.25;
@@ -141,7 +167,7 @@ function renderHeatmap(data) {
         .attr("y", row.y)
         .attr("width", HEATMAP_BIN_WIDTH)
         .attr("height", HEATMAP_ROW_HEIGHT)
-        .attr("fill", color(summary.median))
+        .attr("fill", cellColor(row.cellLine, summary.median))
         .on("mousemove", event => {
           const start = bin * HEATMAP_INTERVAL_HOURS;
           tooltip.style("display", "block")

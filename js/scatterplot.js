@@ -1,7 +1,7 @@
 const LINES = ["MCF10A", "HEK293T", "U87", "MDA-MB-231"];
 const FLAG_COLOR = "#d62728";
 const state = { threshold: 217.89, line: null, seq: null };
-const PW = 300, PH = 210, M = { l: 70, r: 20, t: 30, b: 60 }, GAP = { x: 50, y: 50 };
+const PW = 300, PH = 175, M = { l: 70, r: 20, t: 30, b: 60 }, GAP = { x: 50, y: 50 };
 
 const x = d3.scaleLog().domain([0.2, 150]).range([0, PW]);
 const y = d3.scaleLog().domain([1, 600]).range([PH, 0]);
