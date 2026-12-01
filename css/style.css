@@ -21,6 +21,39 @@ h2 { font-size: 1.1rem; margin: 0 0 8px; }
 #bar-section {
   margin-bottom: 30px;
 }
+#heatmap-section {
+  margin-bottom: 30px;
+}
+#heatmap svg {
+  width: 100%;
+  max-width: 1120px;
+  height: auto;
+}
+#heatmap text {
+  font-size: 12px;
+  fill: #444;
+}
+#heatmap .heatmap-title {
+  font-size: 16px;
+}
+#heatmap .heatmap-header {
+  font-weight: 600;
+}
+#heatmap .heatmap-cell {
+  cursor: pointer;
+  stroke: #fff;
+  stroke-width: 1px;
+}
+#heatmap .heatmap-row-label {
+  cursor: pointer;
+}
+#heatmap .heatmap-line-label {
+  font-weight: 600;
+}
+#heatmap .heatmap-group-rule {
+  stroke: #bbb;
+  stroke-width: 1px;
+}
 #barchart rect {
   cursor: pointer;
 }
