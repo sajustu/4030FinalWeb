@@ -1,0 +1,15 @@
+Stephanie self notes: shuffle order of graphs so they match the other two, add colors to the matching graphs,
+    i also need to make the font bigger, it is so hard to see on the big screen
+
+Possibly move legend to the top to make it easier to see correlation between colors
+
+Professor:
+- values are hard to understand what they mean
+- make communication more direct for viewers
+- possibly add more than just the movement
+- add comparing individual fields
+
+
+idea:
+what if i put the scatter plots stacked on top of each other on the left side and then stack the bar chart and the heatmap
+that way they fit better together rather than just a center format
