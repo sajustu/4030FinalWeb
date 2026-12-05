@@ -10,7 +10,24 @@
   <h1>Explore Cell Behavior</h1>
   <section id="bar-section">
     <h2>Average Displacement by Cell Line</h2>
-    <div id="barchart"></div>
+    <div class="bar-row">
+      <div id="barchart"></div>
+      <div id="dashboard-legend" aria-label="Cell line and displacement legends">
+        <div class="legend-section">
+          <span class="legend-heading">Cell line</span>
+          <div class="legend-items">
+            <button class="legend-item" type="button" data-line="U87"><span class="legend-swatch" style="background:#59b2ad"></span>U87</button>
+            <button class="legend-item" type="button" data-line="MCF10A"><span class="legend-swatch" style="background:#ff8900"></span>MCF10A</button>
+            <button class="legend-item" type="button" data-line="HEK293T"><span class="legend-swatch" style="background:#3d78a0"></span>HEK293T</button>
+            <button class="legend-item" type="button" data-line="MDA-MB-231"><span class="legend-swatch" style="background:#f34450"></span>MDA-MB-231</button>
+          </div>
+        </div>
+        <div class="legend-section value-legend">
+          <span class="legend-heading">Median displacement (px)</span>
+          <div class="value-gradient"><span>Low</span><span>High</span></div>
+        </div>
+      </div>
+    </div>
   </section>
   <div id="comparison-row">
     <section id="scatter-section">
@@ -20,7 +37,7 @@
         <span id="threshold-value">218</span> px
       </label>
       <div id="scatterplot"></div>
-      <p class="note">Grey hexagons: unflagged tracks (darker = more tracks). Red dots: flagged tracks. Click a hexagon to list its tracks.</p>
+      <p class="note">Colored hexagons: unflagged tracks (darker = more tracks, using each cell line's normalized chart color). Red dots: flagged tracks. Click a hexagon to list its tracks.</p>
       <ul id="track-list"></ul>
     </section>
     <section id="heatmap-section">

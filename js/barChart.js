@@ -88,4 +88,13 @@ d3.csv("data/displacement.csv").then(function(data){
         .attr("text-anchor", "middle")
         .text("Average displacement per step (px)");
 
+    d3.selectAll("#dashboard-legend .legend-item")
+        .on("click", function() {
+            const cellLine = this.dataset.line;
+            window.highlightCellLine(cellLine);
+            if (typeof window.highlightHeatmap === "function") {
+                window.highlightHeatmap(cellLine);
+            }
+        });
+
 });

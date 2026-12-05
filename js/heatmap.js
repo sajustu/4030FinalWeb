@@ -54,8 +54,6 @@ function renderHeatmap(data) {
   const width = 780;
   const height = y + 24;
   const plotWidth = binCount * HEATMAP_BIN_STEP - (HEATMAP_BIN_STEP - HEATMAP_BIN_WIDTH);
-  const legendX = HEATMAP_PLOT_X + plotWidth + 12;
-  const legendWidth = Math.max(100, width - legendX - 18);
   const svg = d3.select("#heatmap").html("").append("svg")
     .attr("viewBox", [0, 0, width, height])
     .attr("role", "img")
@@ -92,50 +90,6 @@ function renderHeatmap(data) {
       .attr("text-anchor", "middle")
       .text(bin * HEATMAP_INTERVAL_HOURS);
   });
-
-  const gradient = svg.append("defs").append("linearGradient")
-    .attr("id", "heatmap-value-scale")
-    .attr("x1", "0%")
-    .attr("x2", "100%");
-  gradient.append("stop").attr("offset", "0%").attr("stop-color", "#fff");
-  gradient.append("stop").attr("offset", "100%").attr("stop-color", "#444");
-
-  svg.append("text")
-    .attr("class", "heatmap-header")
-    .attr("x", legendX)
-    .attr("y", 39)
-    .text("Cell line");
-  HEATMAP_LINES.forEach((cellLine, index) => {
-    const legendY = 51 + index * 15;
-    svg.append("rect")
-      .attr("x", legendX)
-      .attr("y", legendY - 8)
-      .attr("width", 9)
-      .attr("height", 9)
-      .attr("fill", HEATMAP_LINE_COLORS[cellLine]);
-    svg.append("text")
-      .attr("class", "heatmap-legend-label")
-      .attr("x", legendX + 13)
-      .attr("y", legendY)
-      .text(cellLine);
-  });
-  svg.append("text")
-    .attr("class", "heatmap-header")
-    .attr("x", legendX)
-    .attr("y", 122)
-    .text("Value shade (px)");
-  svg.append("rect")
-    .attr("x", legendX)
-    .attr("y", 129)
-    .attr("width", legendWidth)
-    .attr("height", 8)
-    .attr("fill", "url(#heatmap-value-scale)");
-  svg.append("text").attr("x", legendX).attr("y", 149).text("Low");
-  svg.append("text")
-    .attr("x", legendX + legendWidth)
-    .attr("y", 149)
-    .attr("text-anchor", "end")
-    .text("High");
 
   rows.forEach((row, rowIndex) => {
     const opacity = !heatmapSelection || heatmapSelection === row.cellLine ? 1 : 0.25;

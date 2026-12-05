@@ -1,4 +1,10 @@
 const LINES = ["MCF10A", "HEK293T", "U87", "MDA-MB-231"];
+const LINE_COLORS = {
+  MCF10A: "#ff8900",
+  HEK293T: "#3d78a0",
+  U87: "#59b2ad",
+  "MDA-MB-231": "#f34450"
+};
 const FLAG_COLOR = "#d62728";
 const state = { threshold: 217.89, line: null, seq: null };
 const PW = 300, PH = 175, M = { l: 70, r: 20, t: 30, b: 60 }, GAP = { x: 50, y: 50 };
@@ -19,8 +25,7 @@ function render() {
 
   const bins = LINES.map(l => hb(rows.filter(d => d.cell_line === l && !isFlagged(d))));
   const maxC = d3.max(bins, b => d3.max(b, h => h.length)) || 2;
-  const color = d3.scaleSequentialLog(t => d3.interpolateGreys(0.15 + 0.85 * t))
-    .domain([1, Math.max(2, maxC)]);
+  const countScale = d3.scaleSqrt().domain([1, maxC]).range([0.18, 1]).clamp(true);
 
   LINES.forEach((l, i) => {
     const mine = rows.filter(d => d.cell_line === l);
@@ -37,7 +42,8 @@ function render() {
 
     g.selectAll("path.hex").data(bins[i]).join("path").attr("class", "hex")
       .attr("d", h => "M" + h.x + "," + h.y + hb.hexagon())
-      .attr("fill", h => color(h.length)).attr("stroke", "#fff").attr("stroke-width", 0.5)
+      .attr("fill", h => d3.interpolateRgb("#fff", LINE_COLORS[l])(countScale(h.length)))
+      .attr("stroke", "#fff").attr("stroke-width", 0.5)
       .style("cursor", "pointer")
       .on("click", (e, h) => listTracks(h))
       .append("title").text(h => h.length + " tracks");
