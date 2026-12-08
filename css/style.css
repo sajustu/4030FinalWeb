@@ -109,7 +109,25 @@ h2 { font-size: 1rem; margin: 0 0 4px; }
 
 /*  scatterplot extras  */
 .note { flex: 0 0 auto; font-size: 0.8rem; color: #555; margin: 2px 0 0; }
-#track-list { flex: 0 0 auto; font-size: 0.85rem; max-height: 52px; overflow-y: auto; margin: 2px 0 0; padding-left: 18px; }
+#scatter-section { position: relative; }
+#track-list {
+  position: absolute;
+  right: 6px;
+  bottom: 40px;
+  width: min(70%, 420px);
+  max-height: 140px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px 10px 8px 28px;
+  background: #fff;
+  border: 1px solid #888;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  font-size: 0.85rem;
+  z-index: 5;
+  cursor: pointer;
+}
+#track-list:empty { display: none; }
 
 /*  tooltip  */
 #tooltip {

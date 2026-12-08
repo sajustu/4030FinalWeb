@@ -70,7 +70,10 @@ function render() {
 }
 
 function listTracks(bin) {
-  d3.select("#track-list").html("").selectAll("li").data(bin).join("li")
+  const ul = d3.select("#track-list")
+    .attr("title", "Click to close")
+    .on("click", () => ul.html(""));
+  ul.html("").selectAll("li").data(bin).join("li")
     .text(d => `${d.sequence} · track ${d.track_id} · ${d.duration_h.toFixed(1)} h · ${d.max_disp.toFixed(0)} px`);
 }
 
