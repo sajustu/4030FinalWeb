@@ -81,7 +81,7 @@ d3.select("#threshold").on("input", function () {
 });
 
 // Hooks for the other views (bar chart / heatmap) to call
-window.highlightCellLine = name => { state.line = name; render(); };  // null clears
+window.highlightCellLine = name => { state.line = name; render(); if (window.highlightPopulation) window.highlightPopulation(name); };  // null clears
 window.filterToSequence = seq => { state.seq = seq; render(); };      // null clears
 
 d3.csv("data/tracks.csv", d => ({
