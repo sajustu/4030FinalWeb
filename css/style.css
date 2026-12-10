@@ -7,10 +7,12 @@ body {
   margin: 0;
   padding: 8px 16px;
   box-sizing: border-box;
-  height: 100vh;
+  height: auto;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 h1 { font-size: 1.4rem; margin: 0 0 4px; }
 h2 { font-size: 1rem; margin: 0 0 4px; }
@@ -66,8 +68,8 @@ h2 { font-size: 1rem; margin: 0 0 4px; }
   align-items: stretch;
   gap: 16px;
 }
-#top-row { flex: 0 0 32%; margin-bottom: 8px; }
-#comparison-row { flex: 1 1 0; }
+#top-row { height: 32vh; flex: 0 0 auto; margin-bottom: 8px; }
+#comparison-row { height: 50vh; flex: 0 0 auto; }
 
 #top-row > section, #comparison-row > section {
   display: flex;
@@ -140,4 +142,32 @@ h2 { font-size: 1rem; margin: 0 0 4px; }
   padding: 6px 8px;
   font-size: 14px;
   line-height: 1.4;
+}
+
+#presentation {
+  flex: 0 0 auto;
+  width: min(100%, 960px);
+  margin: 56px auto 8px;
+  border-top: 1px solid #ddd;
+  padding-top: 10px;
+}
+#presentation summary {
+  width: fit-content;
+  font-weight: 700;
+  cursor: pointer;
+}
+.presentation-player {
+  width: 100%;
+  margin-top: 10px;
+}
+.presentation-player video {
+  display: block;
+  width: 100%;
+  max-height: 540px;
+  border-radius: 6px;
+  background: #000;
+}
+#presentation h2 {
+  margin: 0 0 8px;
+  text-align: left;
 }
