@@ -55,7 +55,7 @@ See final presentation video on the website or linked [here](https://github.com/
 
 ## Process book
 
-_Link to the process book._
+See the process book [here](https://github.com/sajustu/4030FinalWeb/blob/master/UG4-ProcessBook.pdf)
 
 ## AI usage
 
